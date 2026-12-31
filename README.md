@@ -1,10 +1,14 @@
-# Revit Toolkit — MyTools (pyRevit)
+# Revit Toolkit — Family Studio & MyTools (pyRevit)
 
 Collection of custom Revit automation tools built with **pyRevit** and the Autodesk Revit API.
 
 > **Design principle:** Keep Revit startup lightweight. Load ribbon commands; execute model work on demand.
 
-## Repository overview
+## Family Studio
+
+[Install and use FamilyStudio.extension](docs/FAMILY_STUDIO.md) for native Obround Structural Columns in Revit 2026. This extension is independent of MyTools. See the [engineering contract](docs/ENGINEERING.md) for responsibilities and evidence.
+
+## MyTools overview
 
 This repository contains `MyTools.extension` and its `MyTools.tab` ribbon. Current panels include `CAD Tools`, `DL_Length`, `Export`, `Floor`, `QTY`, and `Tag`. Shared Python helpers are under `MyTools.extension/lib`.
 

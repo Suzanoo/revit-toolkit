@@ -1,0 +1,72 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Family Studio" Width="684" Height="763" MinWidth="410" MinHeight="330" Background="#F3F6F9"
+ FontFamily="Segoe UI" FontSize="14" Foreground="#173348" WindowStartupLocation="CenterOwner" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="TextBox">
+   <Setter Property="Padding" Value="8,5"/><Setter Property="BorderBrush" Value="#B7C9D5"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="Height" Value="34"/>
+  </Style>
+  <Style TargetType="Button">
+   <Setter Property="Background" Value="#EDF3F6"/><Setter Property="BorderBrush" Value="#C9D8E0"/>
+   <Setter Property="Padding" Value="14,5"/><Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  <Style x:Key="head" TargetType="TextBlock">
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,0,0,6"/>
+  </Style>
+ </Window.Resources>
+ <DockPanel>
+  <DockPanel DockPanel.Dock="Top" Background="#102F46" TextElement.Foreground="White">
+   <TextBlock DockPanel.Dock="Right" Margin="12,0,23,0" VerticalAlignment="Center" Foreground="#87E0D3">Revit 2026</TextBlock>
+   <StackPanel Margin="24,11"><TextBlock FontSize="21" FontWeight="SemiBold">Family Studio</TextBlock>
+    <TextBlock Foreground="#C4D6E2" FontSize="13">Native Revit Family Creator</TextBlock></StackPanel>
+  </DockPanel>
+  <StackPanel DockPanel.Dock="Bottom" Background="White">
+   <TextBlock x:Name="Notice" Margin="24,8,24,4" TextWrapping="Wrap" FontSize="13" Foreground="#9E4118"/>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="20,3,22,13">
+    <Button x:Name="Dismiss" Content="Cancel" IsCancel="True" Height="37" Margin="0,0,10,0"/>
+    <Button x:Name="Build" Content="Create Family" IsDefault="True" Background="#006965" Foreground="White" FontWeight="SemiBold" Width="154"/>
+   </StackPanel>
+  </StackPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <StackPanel Margin="21,12,21,12">
+    <TextBlock FontSize="19" FontWeight="SemiBold" Margin="0,0,0,10">Obround Structural Column</TextBlock>
+    <Border Background="White" CornerRadius="7" Padding="15,4,15,13">
+     <StackPanel>
+      <Canvas x:Name="Diagram" Height="172" ClipToBounds="True"/>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel><TextBlock Style="{StaticResource head}" Foreground="#165EB6">L  ·  Overall Length (mm)</TextBlock>
+        <TextBox x:Name="LongBox" Text="1800" BorderBrush="#165EB6" MaxLength="16"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource head}" Foreground="#007368">B  ·  Overall Width (mm)</TextBlock>
+        <TextBox x:Name="WideBox" Text="800" BorderBrush="#007368" MaxLength="16"/></StackPanel>
+      </Grid>
+     </StackPanel>
+    </Border>
+    <Border Background="White" CornerRadius="7" Padding="15,12" Margin="0,10,0,0">
+     <StackPanel>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel><TextBlock Style="{StaticResource head}">Family name</TextBlock><TextBox x:Name="FamilyBox" Text="SC_Obround"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Style="{StaticResource head}">Initial type · automatic</TextBlock>
+        <TextBox x:Name="TypeBox" IsReadOnly="True" IsTabStop="False" Background="#EFF4F8"/></StackPanel>
+      </Grid>
+      <TextBlock Style="{StaticResource head}" Margin="0,10,0,6">Family template · Structural Column</TextBlock>
+      <DockPanel><Button DockPanel.Dock="Right" x:Name="PickTemplate" Content="Browse…" Margin="8,0,0,0"/>
+       <TextBox x:Name="TemplateBox" IsReadOnly="True"/></DockPanel>
+     </StackPanel>
+    </Border>
+    <Border Background="White" CornerRadius="7" Padding="15,11" Margin="0,10,0,0">
+     <StackPanel>
+      <TextBlock Style="{StaticResource head}">Output folder</TextBlock>
+      <DockPanel><Button DockPanel.Dock="Right" x:Name="PickFolder" Content="Browse…" Margin="8,0,0,0"/>
+       <TextBox x:Name="FolderBox" IsReadOnly="True"/></DockPanel>
+      <WrapPanel Margin="0,11,0,1">
+       <RadioButton x:Name="OnlySave" Content="Save Family (.rfa)" IsChecked="True" Margin="0,0,22,0"/>
+       <RadioButton x:Name="AlsoLoad" Content="Save &amp; Load into Project"/>
+      </WrapPanel>
+     </StackPanel>
+    </Border>
+   </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+</Window>
